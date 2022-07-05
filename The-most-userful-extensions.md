@@ -39,6 +39,87 @@ Console.WriteLine(collection.FirstOr404(x => x > 1000));
 //> NotFoundException!!!
 ```
 
+-------------------------
+
+# String Extensions
+
+Required packages:
+
+- [NeerCore](https://www.nuget.org/packages/NeerCore)
+
+Namespace:
+- `NeerCore.Extensions`
+
+-------------------------
+
+### [`CamelCaseToWords()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore/Extensions/StringExtensions.cs)
+
+Converts 'MyExampleString' to 'My example string'.
+
+Usage
+```c#
+using NeerCore.Extensions;
+
+var src = "CamelCaseToWords";
+Console.WriteLine(src.CamelCaseToWords());
+//> Camel case to words
+```
+
+-------------------------
+
+### [`ToSnakeCase()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore/Extensions/StringExtensions.cs)
+
+Converts 'MyExampleString' to 'my_example_string'.
+
+Usage
+```c#
+using NeerCore.Extensions;
+
+var src = "ToSnakeCase";
+Console.WriteLine(src.ToSnakeCase());
+//> to_snake_case
+```
+
+-------------------------
+
+### [`IsNullOrEmpty()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore/Extensions/StringExtensions.cs)
+
+Wrapper for built-in method `System.String.IsNullOrEmpty` with sugar syntax.</b>
+
+Indicates whether the specified string is null or an empty string ("").
+
+Returns __true__ if the value parameter is null or an empty string (""); otherwise, __false__.
+
+Usage
+```c#
+Console.WriteLine("hello".IsNullOrEmpty());
+//> false
+
+Console.WriteLine("".IsNullOrEmpty());
+//> true
+```
+
+-------------------------
+
+### [`IsNullOrWhiteSpace()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore/Extensions/StringExtensions.cs)
+
+<b>Wrapper for built-in method `System.String.IsNullOrWhiteSpace`.</b>
+
+Indicates whether the specified string is null, white space (" ") or an empty string ("").
+
+Returns __true__ if the value parameter is null or Empty, or if value consists exclusively of white-space characters.
+
+Usage
+```c#
+Console.WriteLine("hello".IsNullOrWhiteSpace());
+//> false
+
+Console.WriteLine("   ".IsNullOrWhiteSpace());
+//> true
+```
+
+-------------------------
+
 # Enum Extensions
 
 Required packages:
