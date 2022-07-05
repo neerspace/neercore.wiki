@@ -1,3 +1,44 @@
+# Enumerable Sequence Extensions
+
+Required packages:
+
+- [NeerCore](https://www.nuget.org/packages/NeerCore)
+
+Namespace:
+- `NeerCore.Extensions`
+
+-------------------------
+
+### [`FirstOr404<TSource>()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore/Extensions/EnumerableExtensions.cs)
+
+Returns the first element of a sequence, or throws a
+[`NotFoundException`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore/Exceptions/NotFoundException.cs) if the sequence contains no elements.
+
+Simple usage
+```c#
+using NeerCore.Extensions;
+
+int[] collection = { 1, 23, 133, 42 };
+Console.WriteLine(collection.FirstOr404());
+//> 1
+
+collection = new int[0];
+Console.WriteLine(collection.FirstOr404());
+//> NotFoundException!!!
+```
+
+With lambda
+```c#
+using NeerCore.Extensions;
+
+int[] collection = { 1, 23, 133, 42 };
+Console.WriteLine(collection.FirstOr404(x => x > 100));
+//> 133
+
+Console.WriteLine(collection.FirstOr404(x => x > 1000));
+//> NotFoundException!!!
+```
+
 # Enum Extensions
 
 Required packages:
