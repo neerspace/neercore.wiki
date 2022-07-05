@@ -2,12 +2,25 @@ Required packages:
 
 - [NeerCore.DependencyInjection](https://www.nuget.org/packages/NeerCore.DependencyInjection)
 
-## Register services
+### [`AddServicesFromAssembly()`](https://github.com/jurilents/NeerCore/blob/d17b71aa667f090ec02cce3fb795df796ecbf904/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs)
 
-### [`services.AddServicesFromAssemblies()`](https://github.com/jurilents/NeerCore/blob/d17b71aa667f090ec02cce3fb795df796ecbf904/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs)
+Automatically adds to the `services` dependency container all services marked with `InjectAttribute`
+from the single assembly you specify.
+
+```c#
+var services = new ServiceCollection();
+services.AddServicesFromAssembly(typeof(Program).Assembly);
+```
+
+### [`AddServicesFromAssemblies()`](https://github.com/jurilents/NeerCore/blob/d17b71aa667f090ec02cce3fb795df796ecbf904/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs)
 
 Automatically adds to the `services` dependency container all services marked with `InjectAttribute`
 from the assemblies you specify.
+
+```c#
+var services = new ServiceCollection();
+services.AddServicesFromAssemblies(new [] { typeof(Program).Assembly });
+```
 
 ### [`services.AddServicesFromCurrentAssembly()`](https://github.com/jurilents/NeerCore/blob/d17b71aa667f090ec02cce3fb795df796ecbf904/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs#L23)
 
@@ -35,7 +48,7 @@ var serviceProvider = services.BuildServiceProvider();
 var commandManager = serviceProvider.GetRequiredService<MyService>();
 ```
 
-Using DI in ASP.NET app
+Using DI in ASP.NET 6 app
 ```c#
 /* Program.cs */
 using NeerCore.DependencyInjection.Extensions;
