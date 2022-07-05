@@ -28,7 +28,7 @@ services.AddServicesFromAssemblies(new [] { typeof(Program).Assembly });
 
 -------------------------
 
-### [`services.AddServicesFromCurrentAssembly()`](https://github.com/jurilents/NeerCore/blob/d17b71aa667f090ec02cce3fb795df796ecbf904/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs#L23)
+### [`AddServicesFromCurrentAssembly()`](https://github.com/jurilents/NeerCore/blob/d17b71aa667f090ec02cce3fb795df796ecbf904/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs#L23)
 
 Automatically adds to the `services` dependency container all services marked with `InjectAttribute`
 from the __assembly__ from which this method will be called.
