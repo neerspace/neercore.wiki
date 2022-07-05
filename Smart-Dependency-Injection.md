@@ -1,5 +1,3 @@
-# Getting started
-
 Required packages:
 
 - [NeerCore.DependencyInjection](https://www.nuget.org/packages/NeerCore.DependencyInjection)
