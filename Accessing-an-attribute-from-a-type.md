@@ -4,7 +4,7 @@ Required packages:
 
 -------------------------
 
-### [`type.GetAttribute<TAttribute>()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore.DependencyInjection/Extensions/TypeExtensions.cs)
+### [`GetAttribute<TAttribute>()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore.DependencyInjection/Extensions/TypeExtensions.cs)
 
 Looks for an attribute on a type, or returns __null__ if the attribute is not found.
 
@@ -24,7 +24,7 @@ SampleAttribute attr = typeof(MyClass).GetAttribute<SampleAttribute>();
 
 -------------------------
 
-### [`services.GetRequiredAttribute<TAttribute>()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore.DependencyInjection/Extensions/TypeExtensions.cs)
+### [`GetRequiredAttribute<TAttribute>()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore.DependencyInjection/Extensions/TypeExtensions.cs)
 
 Looks for an attribute on a type, or throws `System.TypeLoadException` if the attribute is not found.
 
