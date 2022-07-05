@@ -2,6 +2,8 @@ Required packages:
 
 - [NeerCore.DependencyInjection](https://www.nuget.org/packages/NeerCore.DependencyInjection)
 
+-------------------------
+
 ### [`AddServicesFromAssembly()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs)
 
 Automatically adds to the `services` dependency container all services marked with `InjectAttribute`
@@ -11,6 +13,8 @@ from the single assembly you specify.
 var services = new ServiceCollection();
 services.AddServicesFromAssembly(typeof(Program).Assembly);
 ```
+
+-------------------------
 
 ### [`AddServicesFromAssemblies()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs)
 
@@ -22,10 +26,14 @@ var services = new ServiceCollection();
 services.AddServicesFromAssemblies(new [] { typeof(Program).Assembly });
 ```
 
+-------------------------
+
 ### [`services.AddServicesFromCurrentAssembly()`](https://github.com/jurilents/NeerCore/blob/d17b71aa667f090ec02cce3fb795df796ecbf904/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs#L23)
 
 Automatically adds to the `services` dependency container all services marked with `InjectAttribute`
 from the __assembly__ from which this method will be called.
+
+-------------------------
 
 Your service
 ```c#
