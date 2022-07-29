@@ -22,3 +22,8 @@ Default configuration:
 - Requires the API version parameter in route templates.
 - Using version `1.0` by default (in route it looks like `/api/v1/users`).
 
+
+Example
+```c#
+builder.Services.AddCustomApiVersioning();
+```
