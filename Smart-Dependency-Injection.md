@@ -6,7 +6,7 @@ Required packages:
 
 ### [`AddServicesFromAssembly()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs)
 
-Automatically adds to the `services` dependency container all services marked with `InjectAttribute`
+Automatically adds to the `services` dependency container all services marked with `InjectableAttribute`
 from the single assembly you specify.
 
 ```c#
@@ -18,7 +18,7 @@ services.AddServicesFromAssembly(typeof(Program).Assembly);
 
 ### [`AddServicesFromAssemblies()`](https://github.com/jurilents/NeerCore/blob/master/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs)
 
-Automatically adds to the `services` dependency container all services marked with `InjectAttribute`
+Automatically adds to the `services` dependency container all services marked with `InjectableAttribute`
 from the assemblies you specify.
 
 ```c#
@@ -28,9 +28,9 @@ services.AddServicesFromAssemblies(new [] { typeof(Program).Assembly });
 
 -------------------------
 
-### [`AddServicesFromCurrentAssembly()`](https://github.com/jurilents/NeerCore/blob/d17b71aa667f090ec02cce3fb795df796ecbf904/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs#L23)
+### [`AddAllServices()`](https://github.com/jurilents/NeerCore/blob/d17b71aa667f090ec02cce3fb795df796ecbf904/src/NeerCore.DependencyInjection/Extensions/ServiceCollectionExtensions.cs#L23)
 
-Automatically adds to the `services` dependency container all services marked with `InjectAttribute`
+Automatically adds to the `services` dependency container all services marked with `InjectableAttribute`
 from the __assembly__ from which this method will be called.
 
 -------------------------
@@ -50,9 +50,12 @@ Using DI in console app
 using NeerCore.DependencyInjection.Extensions;
 
 var services = new ServiceCollection();
-services.AddServicesFromCurrentAssembly();
+services.AddAllServices(options =>
+{
+    // Configure global params here (optionally)
+    options.DefaultLifetime = ServiceLifetime.Singleton;
+});
 var serviceProvider = services.BuildServiceProvider();
-
 var commandManager = serviceProvider.GetRequiredService<MyService>();
 ```
 
@@ -62,5 +65,5 @@ Using DI in ASP.NET 6 app
 using NeerCore.DependencyInjection.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddServicesFromCurrentAssembly();
+builder.Services.AddAllServices();
 ```
