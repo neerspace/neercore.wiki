@@ -16,3 +16,9 @@ Configures ASP.NET Core controllers to use kebab case naming by default.
 
 Used to convert ControllerClassNames to kebab-case-style routes if you don't need another MVC options to configure.
 
+
+Example
+```c#
+builder.Services.AddControllers(KebabCaseNamingConvention.Use)
+```
+
