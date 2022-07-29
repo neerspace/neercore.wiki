@@ -1,7 +1,7 @@
 
 Required packages:
 
-- [NeerCore](https://www.nuget.org/packages/NeerCore.Api)
+- [NeerCore.Api](https://www.nuget.org/packages/NeerCore.Api)
 
 Namespace:
 - `NeerCore.Api`
