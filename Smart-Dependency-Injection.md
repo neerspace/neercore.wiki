@@ -40,7 +40,7 @@ Your service
 /* MyService.cs */
 using NeerCore.DependencyInjection;
 
-[Inject]
+[Injectable]
 public class MyService { }
 ```
 
